@@ -9,9 +9,10 @@ load_dotenv()
 st.set_page_config(page_title="SingleCare MVP", layout="wide")
 
 def obter_credencial(nome: str):
-    if nome in st.secrets:
+    try:
         return st.secrets[nome]
-    return os.getenv(nome)
+    except Exception:
+        return os.getenv(nome)
 
 url = obter_credencial("SUPABASE_URL")
 key = obter_credencial("SUPABASE_KEY")
